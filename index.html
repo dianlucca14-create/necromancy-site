@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NECROMANCY — Convite</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px;
+ display:grid;place-items:center;
+ background:radial-gradient(ellipse,#26152f,#100d13 60%,#070609);
+ color:#eee;font-family:Georgia,serif;
+}
+.page{width:min(100%,850px);text-align:center}
+.kicker{color:#bb86d6;letter-spacing:5px;font:12px Arial}
+h1{font-size:clamp(32px,6vw,55px);letter-spacing:8px;color:#e4c6f5;text-shadow:0 0 20px #a42cff}
+.sub{color:#bba8c3;letter-spacing:4px;font:12px Arial}
+.envelope-wrap{position:relative;width:min(100%,580px);height:330px;margin:35px auto;cursor:pointer;filter:drop-shadow(0 15px 35px #000)}
+.envelope{
+ position:absolute;inset:0;background:linear-gradient(145deg,#392344,#160f1e);
+ border:2px solid #80539a;overflow:hidden;
+}
+.envelope:before,.envelope:after{
+ content:"";position:absolute;bottom:-1px;width:0;height:0;
+ border-style:solid;
+}
+.envelope:before{left:0;border-width:0 289px 210px 0;border-color:transparent transparent #25162e transparent}
+.envelope:after{right:0;border-width:0 0 210px 289px;border-color:transparent transparent #321d3e transparent}
+.seal{
+ position:absolute;z-index:2;left:50%;top:52%;
+ transform:translate(-50%,-50%);
+ width:85px;height:85px;border-radius:50%;
+ display:grid;place-items:center;
+ background:radial-gradient(circle,#8c4caf,#32133e);
+ border:3px solid #d3a2ec;color:#f5dfff;
+ font-size:38px;box-shadow:0 0 25px #c66cff;
+}
+.hint{color:#b9aabd;font:12px Arial;letter-spacing:3px}
+.hidden{display:none!important}
+.letter{
+ max-width:760px;margin:auto;padding:clamp(22px,5vw,48px);
+ background:linear-gradient(145deg,#211927,#100d13);
+ border:1px solid #80539a;box-shadow:0 0 45px #8326ad33;
+ text-align:left;position:relative;
+}
+.letter h2{text-align:center;color:#e1b8f6;font-size:25px}
+.letter p{font-size:17px;line-height:1.8;color:#e0d6e5}
+.letter strong{color:#e7c0ff}
+.tagline{text-align:center;color:#cf91ef!important;letter-spacing:3px}
+.vote-panel{
+ margin:30px auto 0;padding:22px;max-width:620px;
+ border:1px solid #80539a;background:#17101e;
+}
+.vote-panel h3{text-align:center;color:#e1b8f6}
+.vote-intro{text-align:center;color:#cbb9d2;font:14px Arial;line-height:1.6}
+label{display:block;margin:15px 0 8px;color:#e6d9ed;font:13px Arial}
+input[type=text]{
+ width:100%;padding:13px;background:#09060e;color:white;
+ border:1px solid #75449b;font-size:15px;
+}
+.vote-options{display:flex;gap:12px;flex-wrap:wrap}
+.vote-options label{
+ flex:1;min-width:150px;padding:13px;
+ border:1px solid #60406f;background:#130d1c;
+}
+.vote-options input{accent-color:#c66cff}
+button{
+ cursor:pointer;padding:13px 20px;
+ background:#43245e;color:white;border:1px solid #a66bc4;
+}
+.vote-submit{width:100%;margin-top:20px;letter-spacing:2px}
+.back{display:block;margin:25px auto}
+.admin-link{display:block;text-align:center;margin-top:22px;color:#b78acb;font:11px Arial;text-decoration:none}
+@media(max-width:520px){
+ .envelope-wrap{height:240px}
+ .envelope:before{border-width:0 180px 150px 0}
+ .envelope:after{border-width:0 0 150px 180px}
+ .vote-options{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<main class="page" id="home">
+<p class="kicker">UMA MENSAGEM SELADA AGUARDA POR VOCÊ</p>
+<h1>NECROMANCY</h1>
+<p class="sub">BLOOD • MAGIC • ETERNITY</p>
+
+<div class="envelope-wrap" onclick="openLetter()">
+<div class="envelope"></div>
+<div class="seal">𖤐</div>
+</div>
+
+<p class="hint">CLIQUE NO SELO PARA ABRIR A MENSAGEM</p>
+</main>
+
+<section class="page hidden" id="message">
+<p class="kicker">O SELO FOI ROMPIDO</p>
+
+<article class="letter">
+<h2>𖤐 CONVITE ESPECIAL — NECROMANCY 𖤐</h2>
+
+<p>Saudações, aventureiro!</p>
+
+<p>Temos o prazer de convidá-lo para fazer parte de um mundo onde a magia, o mistério e a escuridão caminham lado a lado.</p>
+
+<p><strong>NECROMANCY</strong> é um RPG inspirado na estética Dark Fantasy, ambientado em um universo vasto, repleto de fantasia, criaturas extraordinárias e segredos há muito esquecidos.</p>
+
+<p>Ao lado de seus aliados, você poderá explorar ruínas ancestrais, descobrir civilizações perdidas, enfrentar criaturas misteriosas, conquistar territórios e evoluir ao longo de uma jornada repleta de desafios.</p>
+
+<p>Cada descoberta poderá revelar um novo segredo. Cada escolha poderá mudar seu destino.</p>
+
+<p><strong>Você está preparado para atravessar os portões de NECROMANCY e escrever sua própria história neste mundo de magia, mistério e eternidade?</strong></p>
+
+<p class="tagline">𖤐 BLOOD • MAGIC • ETERNITY 𖤐</p>
+
+<section class="vote-panel">
+<h3>SUA DECISÃO</h3>
+<p class="vote-intro">Informe seu nickname do Minecraft e escolha se deseja entrar para o NECROMANCY.</p>
+
+<form id="voteForm">
+<label for="nickname">NICKNAME DO MINECRAFT</label>
+<input id="nickname" name="nickname" type="text" minlength="3" maxlength="16" placeholder="SeuNick" required>
+
+<label>SUA RESPOSTA</label>
+<div class="vote-options">
+<label><input type="radio" name="vote" value="SIM" required> SIM, quero participar</label>
+<label><input type="radio" name="vote" value="NÃO"> NÃO, desta vez não</label>
+</div>
+
+<button class="vote-submit" type="submit">REGISTRAR MINHA RESPOSTA</button>
+</form>
+</section>
+
+<a class="admin-link" href="./admin.html">ACESSO ADMINISTRATIVO</a>
+</article>
+
+<button class="back" onclick="backToEnvelope()">VOLTAR À CARTA</button>
+</section>
+
+<script>
+function openLetter(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("message").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function backToEnvelope(){
+ document.getElementById("message").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+</script>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
