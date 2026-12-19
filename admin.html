@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NECROMANCY — Administração</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #09060e;
+      color: #eee5f5;
+      font-family: Georgia, serif;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    main {
+      width: min(100%, 650px);
+      padding: 30px;
+      border: 1px solid #75449b;
+      background: #130d1c;
+      box-shadow: 0 0 30px #54247755;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      color: #c69bea;
+      text-align: center;
+      letter-spacing: 4px;
+    }
+
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      background: #09060e;
+      color: white;
+      border: 1px solid #75449b;
+    }
+
+    button {
+      cursor: pointer;
+      background: #43245e;
+    }
+
+    button:hover {
+      background: #63368a;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 15px;
+      border: 1px solid #75449b;
+    }
+
+    .number {
+      display: block;
+      font-size: 28px;
+      color: #d2a8f5;
+    }
+
+    li {
+      padding: 12px;
+      border-bottom: 1px solid #493257;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NECROMANCY</h1>
+    <p style="text-align:center">PAINEL ADMINISTRATIVO</p>
+
+    <section id="loginArea">
+      <h2>Acesso restrito</h2>
+      <form id="loginForm">
+        <input id="email" type="email" placeholder="E-mail administrativo" required>
+        <input id="password" type="password" placeholder="Senha" required>
+        <button type="submit">ENTRAR</button>
+      </form>
+    </section>
+
+    <section id="adminArea" hidden>
+      <h2>Votação dos aventureiros</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="number" id="totalVotes">0</span>
+          Total
+        </div>
+        <div class="stat">
+          <span class="number" id="simVotes">0</span>
+          Sim
+        </div>
+        <div class="stat">
+          <span class="number" id="naoVotes">0</span>
+          Não
+        </div>
+      </div>
+
+      <h2>Votos registrados</h2>
+      <input id="searchVote" type="search" placeholder="Pesquisar nickname...">
+      <ul id="votesList"></ul>
+
+      <button id="logoutButton">SAIR</button>
+    </section>
+  </main>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
