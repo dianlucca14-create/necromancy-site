@@ -1,5 +1,6 @@
 
 import { db, auth } from "./firebase-config.js";
+
 import {
   collection,
   getDocs,
@@ -10,7 +11,9 @@ import {
 import {
   signInWithEmailAndPassword,
   onAuthStateChanged,
-  signOut
+  signOut,
+  sendEmailVerification,
+  reload
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 const loginForm = document.getElementById("loginForm");
@@ -26,8 +29,17 @@ if (loginForm) {
     const password = document.getElementById("password").value;
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+
+      if (!credential.user.emailVerified) {
+        await sendEmailVerification(credential.user);
+        alert("Enviamos um e-mail de verificação. Confira sua caixa de entrada e spam.");
+        return;
+      }
+
+      await loadVotes();
     } catch (error) {
+      console.error(error);
       alert("Não foi possível entrar. Confira seus dados.");
     }
   });
@@ -40,9 +52,11 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
+  await reload(user);
+
   if (user.email !== "dianlucca14@gmail.com" || !user.emailVerified) {
-    alert("Acesso não autorizado. Verifique seu e-mail.");
-    await signOut(auth);
+    if (loginArea) loginArea.hidden = false;
+    if (adminArea) adminArea.hidden = true;
     return;
   }
 
